@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: normal;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite 2s;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-up-delay {
+    animation: fadeUp 0.6s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+
+  .animate-scan-line {
+    animation: scanLine 2s ease-in-out infinite;
+  }
+
+  .animate-bounce-slow {
+    animation: bounceSlow 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scanLine {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes bounceSlow {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes slideInFromLeft {
+    0% {
+      transform: translateX(-200%) rotate(-15deg);
+      opacity: 0;
+    }
+    15% {
+      transform: translateX(0) rotate(-8deg);
+      opacity: 1;
+    }
+    70% {
+      transform: translateX(0) rotate(-8deg);
+      opacity: 1;
+    }
+    85% {
+      transform: translateX(-200%) rotate(-15deg);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(-200%) rotate(-15deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes slideInFromRight {
+    0% {
+      transform: translateX(200%) rotate(15deg);
+      opacity: 0;
+    }
+    15% {
+      transform: translateX(0) rotate(8deg);
+      opacity: 1;
+    }
+    70% {
+      transform: translateX(0) rotate(8deg);
+      opacity: 1;
+    }
+    85% {
+      transform: translateX(200%) rotate(15deg);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(200%) rotate(15deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes writeLine {
+    0% {
+      width: 0%;
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      width: 100%;
+      opacity: 1;
+    }
+  }
+
+  @keyframes fillCell {
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes loadImage {
+    0% {
+      height: 0%;
+      opacity: 0.5;
+    }
+    100% {
+      height: 100%;
+      opacity: 1;
+    }
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-slide-left {
+    animation: slideInFromLeft 10s ease-in-out infinite;
+  }
+
+  .animate-slide-right {
+    animation: slideInFromRight 10s ease-in-out infinite;
+  }
+
+  .animate-scroll {
+    animation: scroll 30s linear infinite;
+  }
+
+  .animate-write-line {
+    animation: writeLine 1.5s ease-out forwards;
+  }
+
+  .animate-fill-cell {
+    animation: fillCell 0.3s ease-out forwards;
+  }
+
+  .animate-load-image {
+    animation: loadImage 1.5s ease-out forwards;
+  }
+
+  @keyframes writeLineLoop {
+    0% {
+      width: 0%;
+      opacity: 0;
+    }
+    20% {
+      width: 100%;
+      opacity: 1;
+    }
+    80% {
+      width: 100%;
+      opacity: 1;
+    }
+    100% {
+      width: 0%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes fillCellLoop {
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    20% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    80% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+  }
+
+  @keyframes loadImageLoop {
+    0% {
+      transform: scaleY(0);
+      opacity: 0.5;
+    }
+    20% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+    80% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleY(0);
+      opacity: 0.5;
+    }
+  }
+
+  .animate-write-line-loop {
+    animation: writeLineLoop 3s ease-in-out infinite;
+  }
+
+  .animate-fill-cell-loop {
+    animation: fillCellLoop 3s ease-in-out infinite;
+  }
+
+  .animate-load-image-loop {
+    animation: loadImageLoop 3s ease-in-out infinite;
+  }
+
+  @keyframes orbit {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  @keyframes reverseOrbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.5s ease-out forwards;
+    opacity: 0;
+  }
+}
